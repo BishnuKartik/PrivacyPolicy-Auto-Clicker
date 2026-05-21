@@ -1,0 +1,1 @@
+# PrivacyPolicy-Auto-Clicker
