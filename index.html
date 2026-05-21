@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy — Auto Clicker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:      #0d0d0f;
+      --bg1:     #131317;
+      --bg2:     #1a1a20;
+      --bg3:     #22222a;
+      --border:  rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --text:    #f0f0f4;
+      --text2:   #9898a8;
+      --text3:   #55556a;
+      --accent:  #ff4d00;
+      --green:   #4ade80;
+      --purple:  #a78bfa;
+      --pink:    #f472b6;
+      --blue:    #60a5fa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .bg-glow { position: fixed; pointer-events: none; z-index: 0; }
+    .bg-glow-1 {
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 600px;
+      background: radial-gradient(ellipse, rgba(255,77,0,0.07) 0%, transparent 70%);
+    }
+    .bg-glow-2 {
+      bottom: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(ellipse, rgba(167,139,250,0.05) 0%, transparent 70%);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero { text-align: center; padding-bottom: 56px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      background: rgba(255,77,0,0.08);
+      border: 1px solid rgba(255,77,0,0.2);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      margin-bottom: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    .hero-icon {
+      width: 88px; height: 88px;
+      background: linear-gradient(135deg, rgba(255,77,0,0.18), rgba(255,149,0,0.05));
+      border: 1px solid rgba(255,77,0,0.25);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      box-shadow: 0 0 40px rgba(255,77,0,0.12), 0 8px 32px rgba(0,0,0,0.4);
+      animation: fadeDown 0.6s 0.1s ease both;
+      font-size: 38px;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 6vw, 48px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.07;
+      margin-bottom: 16px;
+      animation: fadeDown 0.6s 0.15s ease both;
+    }
+
+    .hero-title .grad {
+      background: linear-gradient(90deg, #ff4d00, #ff9500, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text2);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-weight: 500;
+      animation: fadeDown 0.6s 0.2s ease both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 52px;
+      animation: fadeUp 0.5s 0.25s ease both;
+    }
+
+    .ss-card {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .ss-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+    .ss-icon { font-size: 22px; margin-bottom: 8px; }
+    .ss-label { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .ss-sub { font-size: 11px; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-divider-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text3);
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+
+    .policy-block {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .policy-block:hover { border-color: var(--border2); }
+
+    .pb-header {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 16px;
+    }
+
+    .pb-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .pb-icon-cyan   { background: rgba(255,77,0,0.1); }
+    .pb-icon-green  { background: rgba(74,222,128,0.1); }
+    .pb-icon-purple { background: rgba(167,139,250,0.1); }
+    .pb-icon-amber  { background: rgba(251,191,36,0.1); }
+    .pb-icon-blue   { background: rgba(96,165,250,0.1); }
+    .pb-icon-pink   { background: rgba(244,114,182,0.1); }
+
+    .pb-title { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -0.2px; }
+    .pb-num { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: var(--text3); margin-top: 2px; }
+
+    .pb-body { font-size: 13.5px; color: var(--text2); line-height: 1.75; }
+    .pb-body p { margin-bottom: 10px; }
+    .pb-body p:last-child { margin-bottom: 0; }
+    .pb-body strong { color: var(--text); font-weight: 700; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      vertical-align: middle;
+    }
+
+    .pill-green  { background: rgba(74,222,128,0.1);  color: var(--green); }
+    .pill-cyan   { background: rgba(255,77,0,0.1);   color: var(--accent); }
+
+    .check-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    .check-list li .ck { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+    .do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .do-box, .dont-box { border-radius: 10px; padding: 14px; }
+    .do-box { background: rgba(74,222,128,0.05); border: 1px solid rgba(74,222,128,0.15); }
+    .dont-box { background: rgba(248,113,113,0.05); border: 1px solid rgba(248,113,113,0.14); }
+
+    .do-box .box-title { color: var(--green); font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+    .dont-box .box-title { color: #f87171; font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+
+    .do-box ul, .dont-box ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .do-box li, .dont-box li { font-size: 12.5px; color: var(--text2); line-height: 1.5; display: flex; gap: 7px; align-items: flex-start; }
+    .do-box li::before   { content: '✓'; color: var(--green); font-weight: 800; flex-shrink: 0; }
+    .dont-box li::before { content: '✗'; color: #f87171;      font-weight: 800; flex-shrink: 0; }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(255,77,0,0.06), rgba(167,139,250,0.04));
+      border: 1px solid rgba(255,77,0,0.16);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 14px;
+      animation: fadeUp 0.5s 0.45s ease both;
+    }
+
+    .contact-card .cc-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+    .contact-card .cc-sub { font-size: 13.5px; color: var(--text2); line-height: 1.65; margin-bottom: 20px; }
+
+    .contact-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 20px;
+      background: var(--bg2); border: 1px solid var(--border2); border-radius: 10px;
+      color: var(--text2); text-decoration: none; font-size: 13px; font-weight: 600;
+      transition: all 0.15s;
+    }
+    .contact-link:hover { background: var(--bg3); color: var(--text); transform: translateY(-1px); }
+
+    .updated-banner {
+      background: var(--bg1); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 52px; animation: fadeUp 0.5s 0.28s ease both;
+    }
+    .ub-left { font-size: 13px; color: var(--text2); font-family: 'JetBrains Mono', monospace; }
+    .ub-left strong { color: var(--text); }
+    .ub-badge {
+      padding: 4px 12px; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2);
+      border-radius: 20px; font-size: 11px; font-weight: 700; color: var(--green);
+      font-family: 'JetBrains Mono', monospace; white-space: nowrap;
+    }
+
+    .footer {
+      text-align: center; padding-top: 32px; border-top: 1px solid var(--border); margin-top: 48px;
+    }
+    .footer-logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .footer-logo-icon {
+      width: 32px; height: 32px; background: linear-gradient(135deg, rgba(255,77,0,0.2), rgba(255,149,0,0.06));
+      border: 1px solid rgba(255,77,0,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+    }
+    .footer-logo-name { font-size: 14px; font-weight: 800; color: var(--text2); }
+    .footer-text { font-size: 12px; color: var(--text3); line-height: 1.8; font-family: 'JetBrains Mono', monospace; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .summary-strip { grid-template-columns: 1fr; }
+      .do-dont       { grid-template-columns: 1fr; }
+      .updated-banner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Privacy Policy · Auto Clicker - Click & Text Automation
+    </div>
+
+    <div class="hero-icon"><img src="logo.png" height="90" width="90"></div>
+
+    <h1 class="hero-title">
+      Your Privacy,<br>
+      <span class="grad">Our Promise</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      This policy explains exactly what data Auto Clicker - Click & Text Automation accesses, what it does with it, and — most importantly — what it never does. No legalese. Just honesty.
+    </p>
+  </div>
+
+  <div class="summary-strip">
+    <div class="ss-card"><div class="ss-icon">📵</div><div class="ss-label">No Data Collected</div><div class="ss-sub">zero · ever</div></div>
+    <div class="ss-card"><div class="ss-icon">🌐</div><div class="ss-label">No Network Requests</div><div class="ss-sub">100% offline</div></div>
+    <div class="ss-card"><div class="ss-icon">🔒</div><div class="ss-label">No Third Parties</div><div class="ss-sub">no analytics · no ads</div></div>
+  </div>
+
+  <div class="section-divider"><span class="section-divider-label">Privacy Policy</span></div>
+
+  <!-- 1. Overview -->
+  <div class="policy-block">
+    <div class="pb-header"><div class="pb-icon pb-icon-cyan">📋</div><div><div class="pb-title">1. Overview</div><div class="pb-num">Who we are and what this extension does</div></div></div>
+    <div class="pb-body"><p>Auto Clicker - Click & Text Automation is developed by <strong>Bishnu Kartik Sah</strong>, an independent developer based in Nepal. The extension is published on the Chrome Web Store under the name <strong>"Auto Clicker — Click & Text Automation"</strong>.</p><p>The extension's purpose is to record click coordinates and text inputs on web pages, then replay them automatically. All data is stored locally on your device.</p><p>We are committed to your privacy. This policy is a plain-language description of everything the extension does and does not do with your data.</p></div>
+  </div>
+
+  <!-- 2. Data we do NOT collect -->
+  <div class="policy-block">
+    <div class="pb-header"><div class="pb-icon pb-icon-green">🚫</div><div><div class="pb-title">2. Data We Do Not Collect</div><div class="pb-num">An explicit list of what we never touch</div></div></div>
+    <div class="pb-body"><p>Auto Clicker <strong>does not collect, store, transmit, or share any personal data whatsoever.</strong> Specifically, the extension never accesses or records:</p>
+      <ul class="check-list"><li><span class="ck">❌</span> Your name, email address, or any account information</li><li><span class="ck">❌</span> Your browsing history or the URLs of pages you visit</li><li><span class="ck">❌</span> The content of pages you automate (coordinates stay on your device)</li><li><span class="ck">❌</span> Cookies, login sessions, or authentication tokens</li><li><span class="ck">❌</span> Your IP address or geographic location</li><li><span class="ck">❌</span> Keystrokes, clipboard contents, or any form inputs (except the text you explicitly save in a text point)</li><li><span class="ck">❌</span> Usage statistics, analytics, or telemetry of any kind</li><li><span class="ck">❌</span> Crash logs or error reports sent to any server</li></ul>
+    </div>
+  </div>
+
+  <!-- 3. What the extension does access -->
+  <div class="policy-block">
+    <div class="pb-header"><div class="pb-icon pb-icon-amber">🔍</div><div><div class="pb-title">3. What the Extension Accesses — and Why</div><div class="pb-num">Transparent breakdown of every permission</div></div></div>
+    <div class="pb-body">
+      <p><strong>ActiveTab & Scripting</strong> – When you add a point or start clicking, a content script is injected to draw draggable markers and simulate clicks. The script runs only when you initiate an action and does not read any page content beyond the coordinates you select.</p>
+      <p><strong>Storage</strong> – Your points (coordinates, type, and optional text) are stored in <span class="pill pill-cyan">chrome.storage.local</span>. This data stays on your device. You can clear it at any time via the popup.</p>
+      <p><strong>Debugger API</strong> – Used <em>only</em> while auto‑clicking is active to dispatch real mouse events. The debugger is detached immediately after clicking stops. No network or data access occurs.</p>
+      <p><strong>Context Menus</strong> – Adds right‑click options ("Add click point", "Add text point"). No data is collected; it simply triggers the same capture mode as the popup buttons.</p>
+      <div class="do-dont"><div class="do-box"><div class="box-title">✓ What we DO</div><ul><li>Inject temporary scripts only when you add points or start clicking</li><li>Save your points locally in chrome.storage.local</li><li>Use the Debugger API only during active playback</li></ul></div><div class="dont-box"><div class="box-title">✗ What we DON'T</div><ul><li>Send any data to any server</li><li>Store anything beyond your local browser storage</li><li>Run any code on pages you haven't explicitly interacted with</li></ul></div></div>
+    </div>
+  </div>
+
+  <!-- 4. Local storage -->
+  <div class="policy-block">
+    <div class="pb-header"><div class="pb-icon pb-icon-purple">💾</div><div><div class="pb-title">4. Local Storage</div><div class="pb-num">What stays on your device</div></div></div>
+    <div class="pb-body"><p>The extension uses <strong>chrome.storage.local</strong> to persist your points. This storage is:</p><ul class="check-list"><li><span class="ck">✅</span> <strong>Local only:</strong> Never synced to Google servers or any cloud</li><li><span class="ck">✅</span> <strong>Persistent until you clear it:</strong> Remains until you use the "Clear all" button or delete individual points</li><li><span class="ck">✅</span> <strong>Minimal:</strong> Stores only the coordinates, type, and optional text of each point</li></ul><p style="margin-top:12px;">The extension does <strong>not</strong> use <code>chrome.storage.sync</code>, <code>localStorage</code>, <code>IndexedDB</code>, or cookies.</p></div>
+  </div>
+
+  <!-- 5. Third-party services -->
+  <div class="policy-block">
+    <div class="pb-header"><div class="pb-icon pb-icon-blue">🔗</div><div><div class="pb-title">5. Third-Party Services</div><div class="pb-num">External dependencies</div></div></div>
+    <div class="pb-body"><p>The extension uses <strong>zero external libraries</strong> that would send data. The only external request is the optional loading of Google Fonts for the popup HTML (cosmetic only). No screenshot or personal data is included in those font requests.</p><p>The extension does <strong>not</strong> integrate with any analytics platform, advertising network, crash reporting service, or any other third-party data processor.</p></div>
+  </div>
+
+  <!-- 6. Permissions -->
+  <div class="policy-block">
+    <div class="pb-header"><div class="pb-icon pb-icon-amber">🔑</div><div><div class="pb-title">6. Chrome Permissions Explained</div><div class="pb-num">Plain-language explanation</div></div></div>
+    <div class="pb-body"><ul class="check-list"><li><span class="ck">📸</span> <strong>activeTab</strong> – Allows injecting scripts only into the current tab when you click the extension button.</li><li><span class="ck">⚙️</span> <strong>scripting</strong> – Allows injecting temporary JavaScript to draw markers and simulate clicks. Scripts remove themselves after use.</li><li><span class="ck">🗂️</span> <strong>storage</strong> – Allows saving your points locally.</li><li><span class="ck">🐞</span> <strong>debugger</strong> – Required to dispatch real mouse events during playback. Attached only while clicking is active.</li><li><span class="ck">📋</span> <strong>contextMenus</strong> – Adds right‑click options for quick point capture.</li><li><span class="ck">🌐</span> <strong>host permissions (&lt;all_urls&gt;)</strong> – Required so the extension can inject scripts into any website you choose to automate. Access is exercised only when you add points or start clicking.</li></ul></div>
+  </div>
+
+  <!-- 7. Children's privacy -->
+  <div class="policy-block">
+    <div class="pb-header"><div class="pb-icon pb-icon-pink">👶</div><div><div class="pb-title">7. Children's Privacy</div><div class="pb-num">COPPA compliance</div></div></div>
+    <div class="pb-body"><p>Auto Clicker does not collect any personal information from any user, including children under 13. The extension has no user accounts, no sign-up flow, and no data collection of any kind. It is fully compliant with COPPA by design.</p></div>
+  </div>
+
+  <!-- 8. Changes -->
+  <div class="policy-block">
+    <div class="pb-header"><div class="pb-icon pb-icon-cyan">📝</div><div><div class="pb-title">8. Changes to This Policy</div><div class="pb-num">How we handle updates</div></div></div>
+    <div class="pb-body"><p>If this privacy policy changes in a meaningful way, we will update this page with a new effective date. The updated policy will be linked in the Chrome Web Store listing. Given the offline nature of this extension, no such changes are foreseen.</p><p>You can always find the most current version of this policy at the URL linked in the Chrome Web Store listing for Auto Clicker.</p></div>
+  </div>
+
+  <div class="footer"><div class="footer-logo"><div class="footer-logo-icon"><img src="logo.png" height="60" width="60"></div><span class="footer-logo-name">Auto Clicker - Click & Text Automation</span></div><div class="footer-text">v1.1.0 · Privacy Policy · Bishnu Kartik Sah · Nepal 🇳🇵<br>No data collected · No servers · 100% local processing</div></div>
+
+</div>
+</body>
+</html>
